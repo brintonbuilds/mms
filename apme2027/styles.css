@@ -104,7 +104,13 @@ main > p, main > ul { max-width: 860px; }
 .std-head span { display: block; }
 .std-info { grid-area: info; align-self: center; padding: 24px 0 24px 28px; border-left: 2px solid #e2e5ea; }
 .std .std-logo { width: 220px; height: auto; object-fit: contain; margin-bottom: 14px; }
-.std-date { color: var(--copper); font-weight: bold; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.2; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 2px solid #e2e5ea; }
+.std-date { color: var(--copper); font-weight: bold; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.2; margin-bottom: 16px; }
+.std-cta { margin: 0 0 20px; padding-bottom: 22px; border-bottom: 2px solid #e2e5ea; }
+.btn-register {
+  display: inline-block; background: var(--blue); color: #fff; font-weight: bold; font-size: 17px; line-height: 1;
+  padding: 15px 34px; border-radius: 4px; letter-spacing: .02em;
+}
+.btn-register:hover, .btn-register:focus-visible { background: var(--blue-dark); color: #fff; text-decoration: none; }
 .std-label { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; color: var(--copper); font-size: 15px; margin-bottom: 8px; }
 .std-org { margin: 0 0 10px; color: var(--muted); font-size: 15px; line-height: 1.3; }
 .std-org b { display: block; color: var(--navy); font-size: 19px; }
