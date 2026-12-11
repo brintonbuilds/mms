@@ -42,6 +42,9 @@ a:hover { text-decoration: underline; }
 .navbar nav a:hover { background: var(--blue-dark); text-decoration: none; }
 .navbar nav a.active { background: var(--blue-dark); }
 .menu-toggle { display: none; }
+@media (min-width: 768px) and (max-width: 939px) {
+  .navbar nav a { padding: 15px 10px; font-size: 14px; white-space: nowrap; }
+}
 
 @media (max-width: 767px) {
   .navbar-inner { flex-wrap: wrap; justify-content: space-between; min-height: 64px; }
