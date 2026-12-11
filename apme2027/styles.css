@@ -42,8 +42,13 @@ a:hover { text-decoration: underline; }
 .navbar nav a:hover { background: var(--blue-dark); text-decoration: none; }
 .navbar nav a.active { background: var(--blue-dark); }
 .menu-toggle { display: none; }
-@media (min-width: 992px) and (max-width: 1199px) {
-  .navbar nav a { padding: 15px 8px; font-size: 13.5px; white-space: nowrap; }
+.navbar nav a { white-space: nowrap; }
+.logo { flex-shrink: 0; }
+@media (min-width: 992px) and (max-width: 1279px) {
+  .navbar nav a { padding: 15px 8px; font-size: 13.5px; }
+}
+@media (min-width: 992px) and (max-width: 1099px) {
+  .navbar nav a { padding: 15px 6px; font-size: 12.5px; }
 }
 
 @media (max-width: 991px) {
