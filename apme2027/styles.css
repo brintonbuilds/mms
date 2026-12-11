@@ -161,6 +161,7 @@ h2.fancy {
 .box { background: var(--box-bg); border: 1px solid var(--box-border); padding: 24px 28px; margin: 0 0 24px; max-width: 860px; }
 .box-title { font-size: 20px; margin: 0 0 10px; line-height: 1.35; }
 .box a { overflow-wrap: anywhere; }
+.cta { margin: 28px 0 8px; }
 .box h3 { margin-top: 18px; }
 .notice { border: 1px solid #d9443b; color: #d9443b; font-weight: bold; padding: 14px 20px; }
 .alert { background: #b5261e; color: #fff; font-weight: bold; padding: 14px 20px; }
