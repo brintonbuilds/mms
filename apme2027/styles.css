@@ -141,6 +141,38 @@ main > p, main > ul { max-width: 860px; }
   .std .std-logo { width: 180px; }
 }
 
+/* ---------- Page banner (all pages except home) ---------- */
+.page-banner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; margin: 20px 0 4px; }
+.pb-collage { display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 6px; height: 300px; }
+.pb-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.pb-col img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; object-fit: cover; }
+.pb-col2 img:first-child { flex: 0.75 1 0; }
+.pb-col2 img:last-child { flex: 1.25 1 0; object-position: center 35%; }
+.pb-col3 img { object-position: 60% center; }
+.pb-logo { width: 210px; height: auto; margin-bottom: 10px; }
+.pb-date { color: #8f5f17; font-weight: bold; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid #e2e5ea; }
+.pb-label { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; color: #8f5f17; font-size: 14px; margin: 0 0 6px; }
+.pb-chairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 6px 22px; justify-content: start; }
+.pb-name { display: block; color: var(--navy); font-weight: bold; font-size: 15px; line-height: 1.3; }
+.pb-aff { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.navbar a:focus-visible, .navbar button:focus-visible, .footer a:focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+@media (max-width: 1199px) {
+  .pb-chairs { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .page-banner { grid-template-columns: 1fr; gap: 20px; }
+  .pb-collage { height: 220px; }
+  .pb-chairs { grid-template-columns: repeat(3, auto); }
+}
+@media (max-width: 600px) {
+  .pb-collage { height: 150px; grid-template-columns: 1fr 1fr; }
+  .pb-col3 { display: none; }
+  .pb-logo { width: 170px; }
+  .pb-chairs { grid-template-columns: 1fr; }
+}
+
 /* ---------- Speakers ---------- */
 h2.fancy {
   text-align: center; font-family: Georgia, "Times New Roman", serif; font-style: italic;
