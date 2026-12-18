@@ -31,24 +31,22 @@ a:hover { text-decoration: underline; }
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 6px 10px; z-index: 100; }
 .skip:focus { left: 8px; }
 
-/* ---------- Navbar ---------- */
-.navbar { background: var(--blue); border-bottom: 1px solid var(--blue-dark); position: sticky; top: 0; z-index: 50; }
-.navbar-inner { display: flex; align-items: center; min-height: 50px; }
-.logo { display: block; padding: 10px 14px 10px 0; }
-.navbar ul { list-style: none; margin: 0; padding: 0; display: flex; }
+/* ---------- Navbar (styled to match mmsevents.eventsystempro.com) ---------- */
+.navbar { background: #0050ab; position: sticky; top: 0; z-index: 50; font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+.navbar-inner { display: flex; align-items: center; justify-content: center; min-height: 80px; gap: 28px; }
+.logo { display: block; padding: 10px 0; flex-shrink: 0; }
+.navbar ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px 30px; }
 .navbar nav a {
-  display: block; padding: 15px 15px; color: #fff; font-size: 15px; line-height: 20px;
+  display: block; padding: 8px 0; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2;
+  max-width: 7.5em; border-bottom: 2px solid transparent;
 }
-.navbar nav a:hover { background: var(--blue-dark); text-decoration: none; }
-.navbar nav a.active { background: var(--blue-dark); }
+.navbar nav a:hover { text-decoration: none; border-bottom-color: rgba(255,255,255,.7); }
+.navbar nav a.active { border-bottom-color: #fff; }
 .menu-toggle { display: none; }
-.navbar nav a { white-space: nowrap; }
-.logo { flex-shrink: 0; }
-@media (min-width: 992px) and (max-width: 1279px) {
-  .navbar nav a { padding: 15px 8px; font-size: 13.5px; }
-}
-@media (min-width: 992px) and (max-width: 1099px) {
-  .navbar nav a { padding: 15px 6px; font-size: 12.5px; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-inner { gap: 20px; }
+  .navbar ul { gap: 4px 20px; }
+  .navbar nav a { font-size: 14px; }
 }
 
 @media (max-width: 991px) {
@@ -63,7 +61,10 @@ a:hover { text-decoration: underline; }
   .navbar nav { display: none; width: 100%; padding-bottom: 8px; }
   .nav-open .navbar nav { display: block; }
   .navbar ul { flex-direction: column; }
-  .navbar nav a { padding: 12px 4px; font-size: 17px; }
+  .navbar-inner { justify-content: space-between; gap: 0; }
+  .navbar ul { align-items: stretch; gap: 0; }
+  .navbar nav a { padding: 12px 4px; font-size: 17px; max-width: none; }
+  .menu-toggle { border-color: rgba(255,255,255,.6); }
 }
 
 /* ---------- Page ---------- */
