@@ -79,70 +79,15 @@ h3 { font-size: 19px; margin: 20px 0 6px; }
 p { margin: 0 0 14px; }
 main > p, main > ul, main > .container > p, main > .container > ul { max-width: 860px; }
 
-/* ---------- Save the date (home) ---------- */
-.std {
-  display: grid; gap: 10px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  grid-template-areas:
-    "col top1 top2"
-    "col head info";
-}
-.std .ph { position: relative; overflow: hidden; min-height: 0; }
-.std .ph img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
-/* Left photo column: the absolute stack adds no height, so it fills the row height set by the other columns */
-.std-col { grid-area: col; position: relative; min-height: 0; }
-.std-stack { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; gap: 10px; }
-.std-stack .ph { flex: 1.55 1 0; }
-.std-stack .ph:nth-child(2) { flex: 1 1 0; }
-.std-stack .ph:first-child img { object-position: center 30%; }
-.std-top1, .std-top2 { height: 0; padding-bottom: 41.667%; } /* 2.4:1 */
-.std-top1 { grid-area: top1; }
-.std-top2 { grid-area: top2; }
-.std-head {
-  grid-area: head; align-self: center; justify-self: center; margin: 0;
-  font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase;
-  font-size: clamp(60px, 9vw, 130px); line-height: .92; color: var(--navy);
-}
-.std-head span { display: block; }
-.std-info { grid-area: info; align-self: center; padding: 24px 0 24px 28px; border-left: 2px solid #e2e5ea; }
-.std .std-logo { width: 220px; height: auto; object-fit: contain; margin-bottom: 14px; }
-.std-date { color: var(--copper); font-weight: bold; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.2; margin-bottom: 16px; }
-.std-cta { margin: 0 0 20px; padding-bottom: 22px; border-bottom: 2px solid #e2e5ea; }
+/* ---------- Register button (home) ---------- */
+.home-cta { text-align: center; margin: 0 auto 8px; max-width: none; }
 .btn-register {
   display: inline-block; background: var(--blue); color: #fff; font-weight: bold; font-size: 17px; line-height: 1;
   padding: 15px 34px; border-radius: 4px; letter-spacing: .02em;
 }
 .btn-register:hover, .btn-register:focus-visible { background: var(--blue-dark); color: #fff; text-decoration: none; }
-.std-label { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 700; text-transform: uppercase; color: var(--copper); font-size: 15px; margin-bottom: 8px; }
-.std-org { margin: 0 0 10px; color: var(--muted); font-size: 15px; line-height: 1.3; }
-.std-org b { display: block; color: var(--navy); font-size: 19px; }
 
-@media (max-width: 1023px) and (min-width: 768px) {
-  .std-info { padding-left: 18px; }
-  .std .std-logo { width: 170px; }
-  .std-org b { font-size: 16px; }
-}
-
-@media (max-width: 767px) {
-  .std {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "head head"
-      "info info"
-      "top1 top2"
-      "col  col";
-  }
-  .std-stack { position: static; flex-direction: row; }
-  .std-stack .ph, .std-stack .ph:nth-child(2) { flex: 1 1 0; height: 0; padding-bottom: 31%; }
-  .std-top1, .std-top2 { padding-bottom: 66.667%; }
-  .std-head { justify-self: start; font-size: 56px; margin-top: 4px; }
-  .std-head span { display: inline; }
-  .std-info { border-left: 0; padding: 0 0 12px; }
-  .std .std-logo { width: 180px; }
-}
-
-/* ---------- Page banner (all pages except home)
+/* ---------- Page banner (every page)
    Desktop: laid out on the same 1280 x 300 grid as the registration site's banner image, scaled to the
    window width, so the photos and text sit in the same places on both sites. Text stays real HTML. ---------- */
 .page-banner { position: relative; container-type: inline-size; background: #fff; margin: 0 0 8px; }
@@ -272,4 +217,3 @@ h2.fancy {
   .to-top { width: 40px; height: 40px; bottom: 16px; font-size: 22px; }
 }
 
-.std-top1 img { object-position: 45% center; }
