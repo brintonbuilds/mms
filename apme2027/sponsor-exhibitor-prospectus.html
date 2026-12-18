@@ -32,26 +32,31 @@
   <!-- /SEO -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
 
 <header class="navbar" id="top">
-  <div class="container navbar-inner">
+  <div class="navbar-inner">
     <a class="logo" href="index.html"><img src="images/mms-wordmark.png" alt="Meeting Management Services, home" width="205" height="56"></a>
-    <button class="menu-toggle" aria-controls="nav" aria-expanded="false"><span class="sr-only">Toggle navigation</span><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-    <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About APME 2027</a></li><li><a href="plan-your-conference.html">Plan Your Conference</a></li><li><a href="agenda.html">Committees &amp; Agenda</a></li><li><a href="https://mmsevents.eventsystempro.com/apme2027/registration" target="_blank" rel="noopener">Registration</a></li><li><a href="sponsor-exhibitor-prospectus.html" class="active" aria-current="page">Sponsorship &amp; Exhibitor Opportunities</a></li><li><a href="https://mmsevents.eventsystempro.com/apme2027/proposals" target="_blank" rel="noopener">Call for Presentations</a></li><li><a href="contact.html">Contact Us</a></li><li class="nav-extra"><a class="nav-btn" href="https://mmsevents.eventsystempro.com/apme2027/my-registration" target="_blank" rel="noopener">My Registration</a></li></ul></nav>
+    <div class="nav-center">
+    <nav id="nav" aria-label="Main"><button class="menu-close" type="button" aria-label="Close menu">&times;</button><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About APME 2027</a></li><li><a href="plan-your-conference.html">Plan Your Conference</a></li><li><a href="agenda.html">Committees &amp; Agenda</a></li><li><a href="https://mmsevents.eventsystempro.com/apme2027/registration" target="_blank" rel="noopener">Registration</a></li><li><a href="sponsor-exhibitor-prospectus.html" class="active" aria-current="page">Sponsorship &amp; Exhibitor Opportunities</a></li><li><a href="https://mmsevents.eventsystempro.com/apme2027/proposals" target="_blank" rel="noopener">Call for Presentations</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">MENU <span aria-hidden="true">&#9776;</span></button>
+    </div>
+    <div class="nav-right"><a class="nav-btn" href="https://mmsevents.eventsystempro.com/apme2027/my-registration" target="_blank" rel="noopener">My Registration</a><span class="nav-lang-space" aria-hidden="true"></span></div>
   </div>
 </header>
 
 <main id="main">
   <section class="page-banner" aria-label="APME 2027 conference details">
     <div class="pb-collage">
-      <div class="pb-col"><img src="images/banner/food.jpg" alt="" width="900" height="600"><img src="images/banner/skyline.jpg" alt="" width="900" height="600"></div>
-      <div class="pb-col pb-col2"><img src="images/banner/bonjour.jpg" alt="" width="900" height="418"><img src="images/banner/wheel.jpg" alt="" width="800" height="1200"></div>
-      <div class="pb-col pb-col3"><img src="images/banner/street.jpg" alt="" width="640" height="960"></div>
+      <img class="pb-food" src="images/banner/food.jpg" alt="" width="900" height="600">
+      <img class="pb-skyline" src="images/banner/skyline.jpg" alt="" width="900" height="600">
+      <img class="pb-bonjour" src="images/banner/bonjour.jpg" alt="" width="900" height="418">
+      <img class="pb-wheel" src="images/banner/wheel.jpg" alt="" width="800" height="1200">
+      <img class="pb-street" src="images/banner/street.jpg" alt="" width="640" height="960">
     </div>
     <div class="pb-info">
       <img class="pb-logo" src="images/apme-logo.png" alt="APME Montreal 2027" width="400" height="226">
@@ -96,12 +101,15 @@
 <a class="to-top" href="#top" aria-label="Back to Top">&#8963;</a>
 
 <script>
-  var t = document.querySelector('.menu-toggle');
-  t.addEventListener('click', function () {
-    var open = t.getAttribute('aria-expanded') === 'true';
-    t.setAttribute('aria-expanded', String(!open));
-    document.body.classList.toggle('nav-open', !open);
-  });
+  var t = document.querySelector('.menu-toggle'), c = document.querySelector('.menu-close');
+  function setNav(open) {
+    t.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-open', open);
+    (open ? c : t).focus();
+  }
+  t.addEventListener('click', function () { setNav(true); });
+  c.addEventListener('click', function () { setNav(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setNav(false); });
 </script>
 </body>
 </html>
